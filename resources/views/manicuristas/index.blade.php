@@ -1,69 +1,110 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nails Studio | Manicuristas</title>
-</head>
-<body>
+@extends('layouts.admin')
 
-    <h1>Administración de manicuristas</h1>
+@section('titulo', 'Equipo de trabajo | Nails Studio')
+
+@section('contenido')
+
+    <div class="titulo-pagina">
+        <div>
+            <span class="subtitulo">GESTIÓN DEL PERSONAL</span>
+            <h1>Nuestro equipo</h1>
+            <p>Administra la información de las manicuristas de Nails Studio.</p>
+        </div>
+    </div>
 
     @if (session('success'))
-        <p>{{ session('success') }}</p>
+        <div class="mensaje-exito">
+            {{ session('success') }}
+        </div>
     @endif
 
-    <h2>Registrar nueva manicurista</h2>
+    <div class="panel-equipo">
 
-    <form action="{{ route('manicuristas.store') }}" method="POST">
-        @csrf
+        <section class="tarjeta formulario-equipo">
+            <h2>Registrar manicurista</h2>
+            <p class="descripcion">
+                Agrega una nueva integrante al equipo de trabajo.
+            </p>
 
-        <label>Nombre completo:</label>
-        <input type="text" name="nombre" value="{{ old('nombre') }}" required>
+            <form action="{{ route('manicuristas.store') }}" method="POST">
+                @csrf
 
-        @error('nombre')
-            <p>{{ $message }}</p>
-        @enderror
+                <label for="nombre">Nombre completo</label>
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    value="{{ old('nombre') }}"
+                    placeholder="Ej. María Rodríguez"
+                    required
+                >
+                @error('nombre')
+                    <p class="error">{{ $message }}</p>
+                @enderror
 
-        <br><br>
+                <label for="celular">Número de celular</label>
+                <input
+                    type="text"
+                    id="celular"
+                    name="celular"
+                    value="{{ old('celular') }}"
+                    placeholder="Ej. 3001234567"
+                    required
+                >
+                @error('celular')
+                    <p class="error">{{ $message }}</p>
+                @enderror
 
-        <label>Celular:</label>
-        <input type="text" name="celular" value="{{ old('celular') }}" required>
+                <label for="correo">Correo electrónico</label>
+                <input
+                    type="email"
+                    id="correo"
+                    name="correo"
+                    value="{{ old('correo') }}"
+                    placeholder="Ej. correo@gmail.com"
+                    required
+                >
+                @error('correo')
+                    <p class="error">{{ $message }}</p>
+                @enderror
 
-        @error('celular')
-            <p>{{ $message }}</p>
-        @enderror
+                <button type="submit" class="btn-principal">
+                    Registrar manicurista
+                </button>
+            </form>
+        </section>
 
-        <br><br>
+        <section class="tarjeta listado-equipo">
+            <h2>Manicuristas registradas</h2>
+            <p class="descripcion">
+                Integrantes que forman parte de nuestro equipo.
+            </p>
 
-        <label>Correo electrónico:</label>
-        <input type="email" name="correo" value="{{ old('correo') }}" required>
+            @forelse ($manicuristas as $manicurista)
 
-        @error('correo')
-            <p>{{ $message }}</p>
-        @enderror
+                <div class="integrante">
+                    <div class="avatar">
+                        {{ strtoupper(substr($manicurista->nombre, 0, 1)) }}
+                    </div>
 
-        <br><br>
+                    <div class="datos-integrante">
+                        <h3>{{ $manicurista->nombre }}</h3>
+                        <p>{{ $manicurista->celular }}</p>
+                        <p>{{ $manicurista->correo }}</p>
+                    </div>
 
-        <button type="submit">Registrar manicurista</button>
-    </form>
+                    <span class="{{ $manicurista->activa ? 'estado-activa' : 'estado-inactiva' }}">
+                        {{ $manicurista->activa ? 'Activa' : 'Inactiva' }}
+                    </span>
+                </div>
 
-    <hr>
+            @empty
+                <p class="sin-registros">
+                    Todavía no hay manicuristas registradas.
+                </p>
+            @endforelse
+        </section>
 
-    <h2>Manicuristas registradas</h2>
+    </div>
 
-    @forelse ($manicuristas as $manicurista)
-
-        <div>
-            <h3>{{ $manicurista->nombre }}</h3>
-            <p>Celular: {{ $manicurista->celular }}</p>
-            <p>Correo: {{ $manicurista->correo }}</p>
-            <p>Estado: {{ $manicurista->activa ? 'Activa' : 'Inactiva' }}</p>
-        </div>
-
-    @empty
-        <p>No hay manicuristas registradas.</p>
-    @endforelse
-
-</body>
-</html>
+@endsection

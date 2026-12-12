@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nails Studio | Belleza y cuidado</title>
+
+    <style>
+        :root {
+            --crema: #F9F5EF;
+            --beige: #E9DED0;
+            --dorado: #B89561;
+            --marron: #514238;
+            --blanco: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--crema);
+            color: var(--marron);
+        }
+
+        header {
+            background: var(--blanco);
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--beige);
+        }
+
+        .logo {
+            color: var(--dorado);
+            font-size: 25px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--marron);
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: var(--dorado);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 95px 20px;
+            background: var(--beige);
+        }
+
+        .hero h1 {
+            font-size: 43px;
+            margin-bottom: 18px;
+            font-weight: normal;
+        }
+
+        .hero p {
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .boton {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 14px 30px;
+            background: var(--dorado);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background: var(--marron);
+        }
+
+        .servicios {
+            padding: 70px 8%;
+            text-align: center;
+        }
+
+        .servicios h2 {
+            font-size: 32px;
+            font-weight: normal;
+            margin-bottom: 12px;
+        }
+
+        .subtitulo {
+            color: #8B7968;
+            margin-bottom: 40px;
+        }
+
+        .contenedor-servicios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .tarjeta {
+            background: var(--blanco);
+            padding: 30px 22px;
+            border: 1px solid var(--beige);
+            border-radius: 8px;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(81, 66, 56, 0.08);
+        }
+
+        .numero {
+            color: var(--dorado);
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+
+        .tarjeta h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .descripcion {
+            color: #84776B;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 42px;
+        }
+
+        .precio {
+            color: var(--dorado);
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .duracion {
+            font-size: 13px;
+            color: #8B7968;
+            margin-top: 8px;
+        }
+
+        .sin-servicios {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        footer {
+            background: var(--marron);
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 0 8px;
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 70px 20px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .servicios {
+                padding: 50px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">NAILS STUDIO</div>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>La belleza está en cada detalle</h1>
+
+        <p>
+            En Nails Studio cuidamos cada detalle para que tus uñas
+            luzcan hermosas. Descubre nuestros servicios y encuentra
+            el estilo perfecto para ti.
+        </p>
+
+        <a href="#servicios" class="boton">
+            Descubrir servicios
+        </a>
+    </section>
+
+    <section class="servicios" id="servicios">
+
+        <h2>Nuestros servicios</h2>
+
+        <p class="subtitulo">
+            Conoce nuestros tratamientos y precios.
+        </p>
+
+        <div class="contenedor-servicios">
+
+            @forelse ($servicios as $servicio)
+
+                <article class="tarjeta">
+
+                    <div class="numero">NAILS STUDIO</div>
+
+                    <h3>{{ $servicio->nombre }}</h3>
+
+                    <p class="descripcion">
+                        {{ $servicio->descripcion ?: 'Un servicio pensado para el cuidado y la belleza de tus uñas.' }}
+                    </p>
+
+                    <p class="precio">
+                        ${{ number_format($servicio->precio, 0, ',', '.') }}
+                    </p>
+
+                    <p class="duracion">
+                        Duración: {{ $servicio->duracion_minutos }} minutos
+                    </p>
+
+                </article>
+
+            @empty
+
+                <div class="sin-servicios">
+                    <p>Actualmente no hay servicios disponibles.</p>
+                </div>
+
+            @endforelse
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>NAILS STUDIO</p>
+        <p>Belleza, cuidado y elegancia.</p>
+        <p>&copy; {{ date('Y') }} Nails Studio. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>

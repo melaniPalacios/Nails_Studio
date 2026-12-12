@@ -18,4 +18,9 @@ class Manicurista extends Model
     protected $casts = [
         'activa' => 'boolean',
     ];
+
+    public function jornadas()
+{
+    return $this->hasMany(JornadaLaboral::class);
+}
 }

@@ -1,0 +1,290 @@
+/* IDENTIDAD VISUAL NAILS STUDIO */
+
+:root {
+    --crema: #F8F5EF;
+    --beige: #E8DDCC;
+    --dorado: #B99A62;
+    --dorado-oscuro: #967744;
+    --texto: #39352F;
+    --blanco: #FFFFFF;
+    --gris: #817B72;
+    --borde: #EAE3D8;
+}
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--crema);
+    color: var(--texto);
+}
+
+h1, h2, h3 {
+    color: var(--texto);
+}
+
+/* BOTONES */
+
+.btn-principal {
+    background-color: var(--dorado);
+    color: var(--blanco);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-principal:hover {
+    background-color: var(--dorado-oscuro);
+}
+
+/* TARJETAS */
+
+.tarjeta {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(57, 53, 47, 0.04);
+}
+
+/* CAMPOS DE FORMULARIO */
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background-color: var(--blanco);
+    margin-top: 6px;
+    margin-bottom: 15px;
+    color: var(--texto);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--dorado);
+}
+
+/* TABLAS */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--blanco);
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--borde);
+}
+
+th {
+    background-color: var(--beige);
+}
+
+/* ESTRUCTURA DEL PANEL ADMINISTRATIVO */
+
+.encabezado-admin {
+    background-color: var(--blanco);
+    border-bottom: 1px solid var(--borde);
+    padding: 22px 6%;
+}
+
+.contenedor-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.encabezado-admin h2 {
+    color: var(--dorado-oscuro);
+    font-size: 25px;
+}
+
+.encabezado-admin p {
+    color: var(--gris);
+    margin-top: 5px;
+}
+
+.etiqueta-admin {
+    background-color: var(--beige);
+    color: var(--dorado-oscuro);
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.contenedor-admin {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 25px;
+    min-height: 65vh;
+}
+
+.pie-admin {
+    text-align: center;
+    padding: 25px;
+    color: var(--gris);
+    border-top: 1px solid var(--borde);
+}
+
+/* PÁGINA DE MANICURISTAS */
+
+.titulo-pagina {
+    margin-bottom: 30px;
+}
+
+.subtitulo {
+    color: var(--dorado-oscuro);
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.titulo-pagina h1 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.descripcion {
+    color: var(--gris);
+    font-size: 14px;
+    margin: 10px 0 22px;
+}
+
+.panel-equipo {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.formulario-equipo h2,
+.listado-equipo h2 {
+    font-size: 20px;
+}
+
+.formulario-equipo label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.formulario-equipo .btn-principal {
+    width: 100%;
+}
+
+.integrante {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--beige);
+    color: var(--dorado-oscuro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.datos-integrante {
+    flex: 1;
+    min-width: 0;
+}
+
+.datos-integrante h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.datos-integrante p {
+    color: var(--gris);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.estado-activa,
+.estado-inactiva {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: var(--beige);
+    color: var(--dorado-oscuro);
+    white-space: nowrap;
+}
+
+.estado-inactiva {
+    background: #eee9e3;
+    color: var(--gris);
+}
+
+.mensaje-exito {
+    background: #edf4e9;
+    color: #49643e;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.error {
+    color: #b33b35;
+    font-size: 13px;
+    margin-top: -10px;
+    margin-bottom: 12px;
+}
+
+.sin-registros {
+    color: var(--gris);
+    padding: 20px 0;
+}
+
+@media (max-width: 750px) {
+    .panel-equipo {
+        grid-template-columns: 1fr;
+    }
+
+    .integrante {
+        flex-wrap: wrap;
+    }
+}
+/* AJUSTES PARA LA VISTA DE JORNADAS */
+
+.formulario-equipo select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: var(--blanco);
+    margin-top: 6px;
+    margin-bottom: 15px;
+    color: var(--texto);
+}
+
+.formulario-equipo select:focus {
+    outline: none;
+    border-color: var(--dorado);
+}
+
+.formulario-equipo input[type="time"] {
+    font-family: Arial, sans-serif;
+}
