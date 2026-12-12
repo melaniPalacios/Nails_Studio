@@ -19,8 +19,12 @@ class Manicurista extends Model
         'activa' => 'boolean',
     ];
 
-    public function jornadas()
-{
+    public function jornadas()    
+    {
     return $this->hasMany(JornadaLaboral::class);
-}
+    }
+    public function citas()
+    {
+        return $this->hasMany(Cita::class, 'manicurista_id');
+    }
 }

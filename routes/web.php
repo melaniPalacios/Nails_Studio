@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ServicioController;
 use App\Http\Controllers\ManicuristaController;
 use App\Http\Controllers\JornadaLaboralController;
+use App\Http\Controllers\CitaController;
 
 /* pagina bienvenidad
 Route::get('/', function () {
@@ -19,7 +20,7 @@ Route::get('/', function () {
 });
 
 Route::get('/servicios',[ServicioController::class,'index']);
-//reguistro de manicuristas//
+//registro de manicuristas//
 Route::get('/equipoNails',[ManicuristaController::class,'index'])
     ->name('manicuristas.index');
 Route::post('/equipoNails',[ManicuristaController::class,'store'])
@@ -27,5 +28,12 @@ Route::post('/equipoNails',[ManicuristaController::class,'store'])
 //jornadas laborales//
 Route::get('/jornadas',[JornadaLaboralController::class,'index'])
     ->name('jornadas.index');
+
 Route::post('/jornadas',[JornadaLaboralController::class,'store'])
     ->name('jornadas.store');
+
+// Disponibilidad y agendamiento de citas
+Route::get('/disponibilidad', [CitaController::class, 'disponibilidad'])
+    ->name('citas.disponibilidad');
+Route::post('/citas', [CitaController::class, 'store'])
+    ->name('citas.store');
