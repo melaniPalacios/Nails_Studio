@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Manicurista extends Model
+{
+    protected $table = 'manicuristas';
+
+    protected $fillable = [
+        'nombre',
+        'celular',
+        'correo',
+        'activa'
+    ];
+
+    protected $casts = [
+        'activa' => 'boolean',
+    ];
+}
