@@ -71,6 +71,13 @@ input, select {
 input:focus, select:focus {
     outline: none;
     border-color: var(--dorado);
+    box-shadow: 0 0 0 3px rgba(185, 154, 98, 0.25);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--dorado-oscuro);
+    outline-offset: 2px;
 }
 
 /* TABLAS */
@@ -287,4 +294,109 @@ th {
 
 .formulario-equipo input[type="time"] {
     font-family: Arial, sans-serif;
+}
+
+.nav-admin {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.nav-admin a {
+    text-decoration: none;
+    color: var(--texto);
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--borde);
+}
+
+.nav-admin a:hover,
+.nav-admin a.activo {
+    background-color: var(--dorado);
+    border-color: var(--dorado);
+    color: var(--blanco);
+}
+
+.acciones-integrante {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-secundario,
+.btn-peligro {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid var(--borde);
+    background-color: var(--blanco);
+    color: var(--texto);
+}
+
+.btn-secundario:hover {
+    border-color: var(--dorado);
+    color: var(--dorado-oscuro);
+}
+
+.btn-peligro {
+    border-color: #e6c6c4;
+    color: #9f2d27;
+}
+
+.btn-peligro:hover {
+    background-color: #fdf2f2;
+}
+
+.btn-cancelar-edicion {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+    padding: 10px 14px;
+}
+
+.filtro-jornadas {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.filtro-jornadas select {
+    flex: 1;
+    min-width: 180px;
+    margin: 0;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+@media (max-width: 520px) {
+    .contenedor-encabezado {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .contenedor-admin {
+        padding: 0 14px;
+        margin: 24px auto;
+    }
 }

@@ -93,9 +93,23 @@
                         <p>{{ $manicurista->correo }}</p>
                     </div>
 
-                    <span class="{{ $manicurista->activa ? 'estado-activa' : 'estado-inactiva' }}">
-                        {{ $manicurista->activa ? 'Activa' : 'Inactiva' }}
-                    </span>
+                    <div class="acciones-integrante">
+                        <span class="{{ $manicurista->activa ? 'estado-activa' : 'estado-inactiva' }}">
+                            {{ $manicurista->activa ? 'Activa' : 'Inactiva' }}
+                        </span>
+
+                        <form action="{{ route('manicuristas.toggleEstado', $manicurista) }}" method="POST">
+                            @csrf
+                            @method('PATCH')
+                            <button
+                                type="submit"
+                                class="btn-secundario"
+                                aria-label="{{ $manicurista->activa ? 'Desactivar a ' . $manicurista->nombre : 'Activar a ' . $manicurista->nombre }}"
+                            >
+                                {{ $manicurista->activa ? 'Desactivar' : 'Activar' }}
+                            </button>
+                        </form>
+                    </div>
                 </div>
 
             @empty

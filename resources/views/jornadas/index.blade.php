@@ -23,10 +23,12 @@
     {{-- FORMULARIO --}}
     <section class="tarjeta formulario-equipo">
 
-        <h2>Asignar jornada</h2>
+        <h2>{{ $jornadaEditando ? 'Editar jornada' : 'Asignar jornada' }}</h2>
 
         <p class="descripcion">
-            Selecciona una manicurista y establece su horario de trabajo.
+            {{ $jornadaEditando
+                ? 'Actualiza el día o el rango horario de la jornada seleccionada.'
+                : 'Selecciona una manicurista y establece su horario de trabajo.' }}
         </p>
 
         @if ($manicuristas->isEmpty())
@@ -35,8 +37,21 @@
             </p>
         @else
 
-            <form action="{{ route('jornadas.store') }}" method="POST">
+            @php
+                $manicuristaValor = old('manicurista_id', $jornadaEditando?->manicurista_id);
+                $diaValor = old('dia_semana', $jornadaEditando?->dia_semana);
+                $inicioValor = old('hora_inicio', $jornadaEditando ? substr((string) $jornadaEditando->hora_inicio, 0, 5) : '');
+                $finValor = old('hora_fin', $jornadaEditando ? substr((string) $jornadaEditando->hora_fin, 0, 5) : '');
+            @endphp
+
+            <form
+                action="{{ $jornadaEditando ? route('jornadas.update', $jornadaEditando) : route('jornadas.store') }}"
+                method="POST"
+            >
                 @csrf
+                @if ($jornadaEditando)
+                    @method('PUT')
+                @endif
 
                 <label for="manicurista_id">Manicurista</label>
 
@@ -46,7 +61,7 @@
                     @foreach ($manicuristas as $manicurista)
                         <option
                             value="{{ $manicurista->id }}"
-                            {{ old('manicurista_id') == $manicurista->id ? 'selected' : '' }}
+                            {{ (string) $manicuristaValor === (string) $manicurista->id ? 'selected' : '' }}
                         >
                             {{ $manicurista->nombre }}
                         </option>
@@ -74,7 +89,7 @@
 
                         <option
                             value="{{ $numero }}"
-                            {{ old('dia_semana') == $numero ? 'selected' : '' }}
+                            {{ (string) $diaValor === (string) $numero ? 'selected' : '' }}
                         >
                             {{ $dia }}
                         </option>
@@ -92,7 +107,7 @@
                     type="time"
                     name="hora_inicio"
                     id="hora_inicio"
-                    value="{{ old('hora_inicio') }}"
+                    value="{{ $inicioValor }}"
                     required
                 >
 
@@ -106,7 +121,7 @@
                     type="time"
                     name="hora_fin"
                     id="hora_fin"
-                    value="{{ old('hora_fin') }}"
+                    value="{{ $finValor }}"
                     required
                 >
 
@@ -115,8 +130,14 @@
                 @enderror
 
                 <button type="submit" class="btn-principal">
-                    Registrar jornada
+                    {{ $jornadaEditando ? 'Guardar cambios' : 'Registrar jornada' }}
                 </button>
+
+                @if ($jornadaEditando)
+                    <a href="{{ route('jornadas.index') }}" class="btn-secundario btn-cancelar-edicion">
+                        Cancelar edición
+                    </a>
+                @endif
 
             </form>
 
@@ -130,15 +151,36 @@
         <h2>Horarios registrados</h2>
 
         <p class="descripcion">
-            Consulta las jornadas asignadas a cada integrante.
+            Consulta, filtra o actualiza las jornadas asignadas a cada integrante.
         </p>
+
+        @if ($manicuristas->isNotEmpty())
+            <form action="{{ route('jornadas.index') }}" method="GET" class="filtro-jornadas">
+                <label for="filtro_manicurista_id" class="sr-only">Filtrar por manicurista</label>
+                <select name="manicurista_id" id="filtro_manicurista_id">
+                    <option value="">Todas las manicuristas</option>
+                    @foreach ($manicuristas as $manicurista)
+                        <option
+                            value="{{ $manicurista->id }}"
+                            {{ (string) $filtroManicurista === (string) $manicurista->id ? 'selected' : '' }}
+                        >
+                            {{ $manicurista->nombre }}
+                        </option>
+                    @endforeach
+                </select>
+                <button type="submit" class="btn-secundario">Filtrar</button>
+                @if ($filtroManicurista)
+                    <a href="{{ route('jornadas.index') }}" class="btn-secundario">Limpiar</a>
+                @endif
+            </form>
+        @endif
 
         @forelse ($jornadas as $jornada)
 
             <div class="integrante">
 
                 <div class="avatar">
-                    {{ strtoupper(substr($jornada->manicurista->nombre, 0, 1)) }}
+                    {{ mb_strtoupper(mb_substr($jornada->manicurista->nombre, 0, 1)) }}
                 </div>
 
                 <div class="datos-integrante">
@@ -165,7 +207,27 @@
 
                 </div>
 
-                <span class="estado-activa">Registrada</span>
+                <div class="acciones-integrante">
+                    <a
+                        href="{{ route('jornadas.index', ['editar' => $jornada->id]) }}"
+                        class="btn-secundario"
+                        aria-label="Editar jornada de {{ $jornada->manicurista->nombre }}"
+                    >
+                        Editar
+                    </a>
+
+                    <form action="{{ route('jornadas.destroy', $jornada) }}" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button
+                            type="submit"
+                            class="btn-peligro"
+                            aria-label="Eliminar jornada de {{ $jornada->manicurista->nombre }}"
+                        >
+                            Eliminar
+                        </button>
+                    </form>
+                </div>
 
             </div>
 

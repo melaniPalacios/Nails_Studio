@@ -16,7 +16,21 @@
                 <p>Panel de administración</p>
             </div>
 
-            <span class="etiqueta-admin">Administración</span>
+            <nav class="nav-admin" aria-label="Navegación privada del panel">
+                <a
+                    href="{{ route('manicuristas.index') }}"
+                    class="{{ request()->routeIs('manicuristas.*') ? 'activo' : '' }}"
+                >
+                    Equipo
+                </a>
+                <a
+                    href="{{ route('jornadas.index') }}"
+                    class="{{ request()->routeIs('jornadas.*') ? 'activo' : '' }}"
+                >
+                    Jornadas
+                </a>
+                <span class="etiqueta-admin">Administración</span>
+            </nav>
         </div>
     </header>
 

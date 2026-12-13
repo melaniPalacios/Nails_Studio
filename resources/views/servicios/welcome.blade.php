@@ -42,15 +42,34 @@
             font-weight: bold;
         }
 
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
         nav a {
             text-decoration: none;
             color: var(--marron);
-            margin-left: 25px;
             font-size: 14px;
         }
 
         nav a:hover {
             color: var(--dorado);
+        }
+
+        nav a.nav-reservar {
+            background: var(--dorado);
+            color: var(--blanco);
+            padding: 10px 18px;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a.nav-reservar:hover {
+            background: var(--marron);
+            color: var(--blanco);
         }
 
         .hero {
@@ -72,9 +91,16 @@
             margin: auto;
         }
 
+        .hero-acciones {
+            margin-top: 28px;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
         .boton {
             display: inline-block;
-            margin-top: 28px;
             padding: 14px 30px;
             background: var(--dorado);
             color: white;
@@ -85,6 +111,23 @@
 
         .boton:hover {
             background: var(--marron);
+        }
+
+        .boton-secundario {
+            display: inline-block;
+            padding: 14px 30px;
+            background: var(--blanco);
+            color: var(--marron);
+            border: 1px solid var(--dorado);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .boton-secundario:hover {
+            background: var(--marron);
+            border-color: var(--marron);
+            color: var(--blanco);
         }
 
         .servicios {
@@ -105,7 +148,7 @@
 
         .contenedor-servicios {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 25px;
         }
 
@@ -116,6 +159,9 @@
             border-radius: 8px;
             text-align: left;
             transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .tarjeta:hover {
@@ -142,17 +188,39 @@
             min-height: 42px;
         }
 
+        .tarjeta-pie {
+            margin-top: 20px;
+        }
+
         .precio {
             color: var(--dorado);
             font-size: 22px;
             font-weight: bold;
-            margin-top: 20px;
         }
 
         .duracion {
             font-size: 13px;
             color: #8B7968;
-            margin-top: 8px;
+            margin-top: 6px;
+        }
+
+        .boton-tarjeta {
+            display: block;
+            width: 100%;
+            margin-top: 18px;
+            padding: 12px 16px;
+            background: var(--dorado);
+            color: var(--blanco);
+            text-align: center;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .boton-tarjeta:hover {
+            background: var(--marron);
         }
 
         .sin-servicios {
@@ -175,8 +243,13 @@
                 gap: 18px;
             }
 
+            nav {
+                gap: 14px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
             nav a {
-                margin: 0 8px;
                 font-size: 13px;
             }
 
@@ -203,6 +276,7 @@
         <nav>
             <a href="#inicio">Inicio</a>
             <a href="#servicios">Servicios</a>
+            <a href="{{ route('citas.create') }}" class="nav-reservar">Agendar cita</a>
         </nav>
     </header>
 
@@ -215,9 +289,14 @@
             el estilo perfecto para ti.
         </p>
 
-        <a href="#servicios" class="boton">
-            Descubrir servicios
-        </a>
+        <div class="hero-acciones">
+            <a href="#servicios" class="boton-secundario">
+                Descubrir servicios
+            </a>
+            <a href="{{ route('citas.create') }}" class="boton">
+                Agendar cita
+            </a>
+        </div>
     </section>
 
     <section class="servicios" id="servicios">
@@ -233,23 +312,29 @@
             @forelse ($servicios as $servicio)
 
                 <article class="tarjeta">
+                    <div>
+                        <div class="numero">NAILS STUDIO</div>
 
-                    <div class="numero">NAILS STUDIO</div>
+                        <h3>{{ $servicio->nombre }}</h3>
 
-                    <h3>{{ $servicio->nombre }}</h3>
+                        <p class="descripcion">
+                            {{ $servicio->descripcion ?: 'Un servicio pensado para el cuidado y la belleza de tus uñas.' }}
+                        </p>
+                    </div>
 
-                    <p class="descripcion">
-                        {{ $servicio->descripcion ?: 'Un servicio pensado para el cuidado y la belleza de tus uñas.' }}
-                    </p>
+                    <div class="tarjeta-pie">
+                        <p class="precio">
+                            ${{ number_format($servicio->precio, 0, ',', '.') }}
+                        </p>
 
-                    <p class="precio">
-                        ${{ number_format($servicio->precio, 0, ',', '.') }}
-                    </p>
+                        <p class="duracion">
+                            Duración: {{ $servicio->duracion_minutos }} minutos
+                        </p>
 
-                    <p class="duracion">
-                        Duración: {{ $servicio->duracion_minutos }} minutos
-                    </p>
-
+                        <a href="{{ route('citas.create', ['servicio_id' => $servicio->id]) }}" class="boton-tarjeta">
+                            Reservar este servicio
+                        </a>
+                    </div>
                 </article>
 
             @empty

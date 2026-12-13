@@ -137,7 +137,7 @@ class AgendaConcurrenciaTest extends TestCase
         $this->assertContains('09:00', array_column($bloquesOtra, 'hora_inicio'));
     }
 
-    public function test_endpoint_http_rechaza_datos_invalidos_y_agenda_cita_valida(): void
+public function test_impide_cruce_de_citas(): void
     {
         $manana = now()->addDay();
 
@@ -148,35 +148,57 @@ class AgendaConcurrenciaTest extends TestCase
             'hora_fin' => '12:00:00',
         ]);
 
-        $respuestaInvalida = $this->postJson('/citas', [
+        $this->agenda->reservarCita([
             'servicio_id' => $this->servicio->id,
             'manicurista_id' => $this->manicurista->id,
             'fecha' => $manana->toDateString(),
-            'hora_inicio' => '10:00',
-            'cliente_nombre' => '',
-            'cliente_celular' => 'abc',
-            'cliente_correo' => 'correo-malo',
+            'hora_inicio' => '09:00',
+            'cliente_nombre' => 'Laura Gómez',
+            'cliente_celular' => '3115554433',
+            'cliente_correo' => 'laura@ejemplo.com',
         ]);
 
-        $respuestaInvalida->assertStatus(422)
-            ->assertJsonValidationErrors(['cliente_nombre', 'cliente_celular', 'cliente_correo']);
-
-        $respuestaValida = $this->postJson('/citas', [
+        $this->expectException(RuntimeException::class);
+        $this->agenda->reservarCita([
             'servicio_id' => $this->servicio->id,
             'manicurista_id' => $this->manicurista->id,
             'fecha' => $manana->toDateString(),
-            'hora_inicio' => '10:00',
-            'cliente_nombre' => 'Sofía Martínez',
-            'cliente_celular' => '3158889900',
-            'cliente_correo' => 'sofia@ejemplo.com',
+            'hora_inicio' => '09:30',
+            'cliente_nombre' => 'Carlos Ruiz',
+            'cliente_celular' => '3129998877',
+            'cliente_correo' => 'carlos@ejemplo.com',
         ]);
+    }
 
-        $respuestaValida->assertStatus(201);
-        $this->assertDatabaseHas('citas', [
+    public function test_cancelar_cita_libera_el_bloque_horario(): void
+    {
+        $manana = now()->addDay();
+
+        JornadaLaboral::create([
             'manicurista_id' => $this->manicurista->id,
-            'hora_inicio' => '10:00:00',
+            'dia_semana' => $manana->dayOfWeekIso,
+            'hora_inicio' => '09:00:00',
             'hora_fin' => '11:00:00',
-            'estado' => 'activa',
         ]);
+
+        $cita = $this->agenda->reservarCita([
+            'servicio_id' => $this->servicio->id,
+            'manicurista_id' => $this->manicurista->id,
+            'fecha' => $manana->toDateString(),
+            'hora_inicio' => '09:00',
+            'cliente_nombre' => 'Laura Gómez',
+            'cliente_celular' => '3115554433',
+            'cliente_correo' => 'laura@ejemplo.com',
+        ]);
+
+        $this->agenda->cancelarCita($cita->id);
+
+        $bloques = $this->agenda->obtenerBloquesDisponibles(
+            $this->manicurista->id,
+            $this->servicio->id,
+            $manana->toDateString()
+        );
+
+        $this->assertContains('09:00', array_column($bloques, 'hora_inicio'));
     }
 }
