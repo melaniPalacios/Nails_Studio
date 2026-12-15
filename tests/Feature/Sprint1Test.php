@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\JornadaLaboral;
 use App\Models\Manicurista;
 use App\Models\Servicio;
+use App\Models\User;
 use Database\Seeders\ServicioSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -69,6 +70,8 @@ class Sprint1Test extends TestCase
 
     public function test_panel_privado_registra_manicurista_valida_datos_y_cambia_estado(): void
     {
+        $this->actingAs(User::factory()->create(['email' => config('auth.admin_email')]));
+
         $invalida = $this->post('/equipoNails', [
             'nombre' => '   ',
             'celular' => '-------',
@@ -107,6 +110,8 @@ class Sprint1Test extends TestCase
 
     public function test_jornadas_permite_crear_editar_filtrar_y_eliminar_sin_cruces(): void
     {
+        $this->actingAs(User::factory()->create(['email' => config('auth.admin_email')]));
+
         $camila = Manicurista::create([
             'nombre' => 'Camila Torres',
             'celular' => '3001112233',

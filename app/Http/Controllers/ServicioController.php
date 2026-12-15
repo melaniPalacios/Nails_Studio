@@ -9,7 +9,9 @@ class ServicioController extends Controller
 {
     public function index()
     {
-        $servicios = Servicio::where('activo',true)->get();
+        $servicios = Servicio::where('activo', true)
+            ->orderBy('nombre')
+            ->get();
 
         return view('servicios.index', compact('servicios'));
     }

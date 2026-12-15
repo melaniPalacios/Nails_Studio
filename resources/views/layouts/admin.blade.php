@@ -29,7 +29,19 @@
                 >
                     Jornadas
                 </a>
-                <span class="etiqueta-admin">Administración</span>
+                <a
+                    href="{{ route('agenda.index') }}"
+                    class="{{ request()->routeIs('agenda.*') ? 'activo' : '' }}"
+                >
+                    Agenda
+                </a>
+                <span class="etiqueta-admin">{{ auth()->user()?->name ?? 'Administración' }}</span>
+                <form action="{{ route('logout') }}" method="POST" class="form-logout">
+                    @csrf
+                    <button type="submit" class="btn-secundario btn-logout">
+                        Cerrar sesión
+                    </button>
+                </form>
             </nav>
         </div>
     </header>

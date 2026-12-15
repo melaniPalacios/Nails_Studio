@@ -4,15 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reservar Cita | Nails Studio</title>
+    <link rel="stylesheet" href="{{ asset('css/paleta.css') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-rose-50/50 text-slate-800 min-h-screen flex flex-col">
-    <header class="bg-white border-b border-rose-100 sticky top-0 z-10">
+<body class="font-catalogo bg-crema text-marron min-h-screen flex flex-col">
+    <header class="bg-white border-b border-beige sticky top-0 z-10">
         <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
-            <a href="{{ url('/') }}" class="text-lg sm:text-xl font-bold tracking-tight text-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-500 rounded">
+            <a href="{{ route('inicio') }}" class="text-lg sm:text-[25px] font-bold tracking-[3px] uppercase text-dorado focus:outline-none focus:ring-2 focus:ring-dorado rounded">
                 Nails Studio
             </a>
-            <a href="{{ url('/') }}" class="text-sm font-medium text-slate-600 hover:text-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-500 rounded px-2 py-1">
+            <a href="{{ route('servicios.index') }}#servicios" class="text-sm font-medium text-marron hover:text-dorado focus:outline-none focus:ring-2 focus:ring-dorado rounded px-2 py-1 transition">
                 ← Ver catálogo
             </a>
         </div>
@@ -20,20 +21,21 @@
 
     <main class="max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 flex-1">
         <div class="mb-6">
-            <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">Agenda tu cita</h1>
-            <p class="text-sm sm:text-base text-slate-600 mt-1">
+            <span class="text-xs font-bold tracking-[2px] uppercase text-dorado">RESERVA EN LÍNEA</span>
+            <h1 class="text-2xl sm:text-3xl font-bold text-marron mt-1">Agenda tu cita</h1>
+            <p class="text-sm sm:text-base text-descripcion mt-1">
                 Elige el servicio, tu manicurista preferida y el horario disponible en tiempo real.
             </p>
         </div>
 
         @if ($alertaServicio)
-            <div role="alert" class="mb-5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <div role="alert" class="mb-5 rounded-md border border-dorado bg-beige/60 px-4 py-3 text-sm text-marron">
                 {{ $alertaServicio }}
             </div>
         @endif
 
         @if ($errors->any())
-            <div role="alert" class="mb-5 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+            <div role="alert" class="mb-5 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
                 <p class="font-semibold mb-1">Revisa los siguientes datos antes de continuar:</p>
                 <ul class="list-disc list-inside space-y-0.5">
                     @foreach ($errors->all() as $error)
@@ -43,15 +45,15 @@
             </div>
         @endif
 
-        <div id="alerta-dinamica" role="alert" class="hidden mb-5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900"></div>
+        <div id="alerta-dinamica" role="alert" class="hidden mb-5 rounded-md border border-dorado bg-beige/60 px-4 py-3 text-sm text-marron"></div>
 
         @if ($servicios->isEmpty() || $manicuristas->isEmpty())
-            <div class="bg-white rounded-2xl border border-rose-100 p-6 text-center shadow-sm">
-                <p class="text-slate-700 font-medium">
+            <div class="bg-white rounded-lg border border-beige p-6 text-center shadow-sm">
+                <p class="text-marron font-medium">
                     En este momento no hay servicios o manicuristas disponibles para agendar en línea.
                 </p>
-                <a href="{{ url('/') }}" class="inline-block mt-4 text-sm font-semibold text-rose-700 hover:underline">
-                    Volver al inicio
+                <a href="{{ route('servicios.index') }}" class="inline-block mt-4 text-sm font-semibold text-dorado hover:text-marron hover:underline">
+                    Volver al catálogo
                 </a>
             </div>
         @else
@@ -59,8 +61,8 @@
                 @csrf
 
                 <!-- PASO 1: Servicio -->
-                <section class="bg-white rounded-2xl border border-rose-100 p-4 sm:p-6 shadow-sm">
-                    <h2 class="text-base sm:text-lg font-semibold text-slate-900 mb-3">
+                <section class="bg-white rounded-lg border border-beige p-4 sm:p-6 shadow-sm">
+                    <h2 class="text-base sm:text-lg font-semibold text-marron mb-3">
                         1. Selecciona el servicio
                     </h2>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Servicios disponibles">
@@ -80,17 +82,17 @@
                                     {{ (string) $servicioSeleccionado === (string) $servicio->id ? 'checked' : '' }}
                                     required
                                 >
-                                <div class="h-full rounded-xl border border-slate-200 p-4 transition peer-checked:border-rose-600 peer-checked:bg-rose-50/70 peer-focus-visible:ring-2 peer-focus-visible:ring-rose-500 hover:border-rose-300">
+                                <div class="h-full rounded-md border border-beige p-4 transition peer-checked:border-dorado peer-checked:bg-crema peer-checked:ring-2 peer-checked:ring-dorado peer-focus-visible:ring-2 peer-focus-visible:ring-dorado hover:border-dorado">
                                     <div class="flex items-start justify-between gap-2">
-                                        <span class="font-semibold text-slate-900 text-sm sm:text-base">{{ $servicio->nombre }}</span>
-                                        <span class="shrink-0 text-xs font-medium bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">
+                                        <span class="font-semibold text-marron text-sm sm:text-base">{{ $servicio->nombre }}</span>
+                                        <span class="shrink-0 text-xs font-medium bg-beige text-marron px-2.5 py-0.5 rounded-full">
                                             {{ $servicio->duracion_minutos }} min
                                         </span>
                                     </div>
                                     @if ($servicio->descripcion)
-                                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5">{{ $servicio->descripcion }}</p>
+                                        <p class="text-xs sm:text-sm text-descripcion mt-1.5">{{ $servicio->descripcion }}</p>
                                     @endif
-                                    <p class="text-sm sm:text-base font-bold text-rose-700 mt-3">
+                                    <p class="text-sm sm:text-base font-bold text-dorado mt-3">
                                         ${{ number_format((int) $servicio->precio, 0, ',', '.') }} COP
                                     </p>
                                 </div>
@@ -100,11 +102,14 @@
                 </section>
 
                 <!-- PASO 2: Manicurista -->
-                <section class="bg-white rounded-2xl border border-rose-100 p-4 sm:p-6 shadow-sm">
-                    <h2 class="text-base sm:text-lg font-semibold text-slate-900 mb-3">
+                <section class="bg-white rounded-lg border border-beige p-4 sm:p-6 shadow-sm">
+                    <h2 class="text-base sm:text-lg font-semibold text-marron mb-3">
                         2. Elige tu manicurista
                     </h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3" role="radiogroup" aria-label="Manicuristas activas">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-3" role="radiogroup" aria-label="Manicuristas activas">
+                        @php
+                            $dias = [1 => 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+                        @endphp
                         @foreach ($manicuristas as $manicurista)
                             <label class="cursor-pointer block">
                                 <input
@@ -116,11 +121,16 @@
                                     {{ (string) old('manicurista_id') === (string) $manicurista->id ? 'checked' : '' }}
                                     required
                                 >
-                                <div class="rounded-xl border border-slate-200 p-3.5 transition peer-checked:border-rose-600 peer-checked:bg-rose-50/70 peer-focus-visible:ring-2 peer-focus-visible:ring-rose-500 hover:border-rose-300 flex items-center gap-3">
-                                    <div class="w-9 h-9 rounded-full bg-rose-100 text-rose-700 font-bold flex items-center justify-center shrink-0 text-sm">
+                                <div class="rounded-md border border-beige p-3.5 transition peer-checked:border-dorado peer-checked:bg-crema peer-checked:ring-2 peer-checked:ring-dorado peer-focus-visible:ring-2 peer-focus-visible:ring-dorado hover:border-dorado flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-full bg-beige text-marron font-bold flex items-center justify-center shrink-0 text-sm">
                                         {{ mb_strtoupper(mb_substr($manicurista->nombre, 0, 1)) }}
                                     </div>
-                                    <span class="font-medium text-slate-900 text-sm sm:text-base">{{ $manicurista->nombre }}</span>
+                                    <div>
+                                        <span class="font-semibold text-marron">{{ $manicurista->nombre }}</span>
+                                        <p class="text-sm text-descripcion">
+                                            {{ $manicurista->jornadas->pluck('dia_semana')->unique()->sort()->map(fn ($dia) => $dias[$dia])->join(', ') ?: 'Sin jornadas asignadas' }}
+                                        </p>
+                                    </div>
                                 </div>
                             </label>
                         @endforeach
@@ -128,12 +138,12 @@
                 </section>
 
                 <!-- PASO 3: Fecha y bloques libres -->
-                <section class="bg-white rounded-2xl border border-rose-100 p-4 sm:p-6 shadow-sm">
-                    <h2 class="text-base sm:text-lg font-semibold text-slate-900 mb-3">
+                <section class="bg-white rounded-lg border border-beige p-4 sm:p-6 shadow-sm">
+                    <h2 class="text-base sm:text-lg font-semibold text-marron mb-3">
                         3. Selecciona fecha y horario disponible
                     </h2>
                     <div class="max-w-xs mb-4">
-                        <label for="fecha" class="block text-sm font-medium text-slate-700 mb-1">
+                        <label for="fecha" class="block text-sm font-medium text-marron mb-1">
                             Fecha de la cita
                         </label>
                         <input
@@ -143,32 +153,32 @@
                             min="{{ $hoy }}"
                             value="{{ old('fecha', $hoy) }}"
                             required
-                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm sm:text-base focus:border-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                            class="w-full rounded-md border border-beige bg-white px-3.5 py-2.5 text-sm sm:text-base text-marron focus:border-dorado focus:outline-none focus:ring-2 focus:ring-dorado/40"
                         >
                     </div>
 
                     <input type="hidden" id="hora_inicio" name="hora_inicio" value="{{ old('hora_inicio') }}">
 
                     <div>
-                        <p class="text-sm font-medium text-slate-700 mb-2">Bloques horarios libres</p>
-                        <div id="contenedor-bloques" class="text-sm text-slate-500 bg-slate-50 rounded-xl p-4 border border-slate-200">
+                        <p class="text-sm font-medium text-marron mb-2">Bloques horarios libres</p>
+                        <div id="contenedor-bloques" aria-live="polite" class="text-sm text-descripcion bg-crema rounded-md p-4 border border-beige">
                             Selecciona un servicio, una manicurista y una fecha para ver los horarios disponibles.
                         </div>
                     </div>
                 </section>
 
                 <!-- PASO 4: Datos de contacto -->
-                <section id="seccion-contacto" class="bg-white rounded-2xl border border-rose-100 p-4 sm:p-6 shadow-sm">
-                    <h2 class="text-base sm:text-lg font-semibold text-slate-900 mb-1">
+                <section id="seccion-contacto" class="bg-white rounded-lg border border-beige p-4 sm:p-6 shadow-sm">
+                    <h2 class="text-base sm:text-lg font-semibold text-marron mb-1">
                         4. Tus datos de contacto
                     </h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mb-4">
+                    <p class="text-xs sm:text-sm text-descripcion mb-4">
                         Todos los campos son obligatorios para identificar tu reserva.
                     </p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                            <label for="cliente_nombre" class="block text-sm font-medium text-slate-700 mb-1">
+                            <label for="cliente_nombre" class="block text-sm font-medium text-marron mb-1">
                                 Nombre completo
                             </label>
                             <input
@@ -178,13 +188,13 @@
                                 value="{{ old('cliente_nombre') }}"
                                 placeholder="Ej. Camila Restrepo"
                                 required
-                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                                class="w-full rounded-md border border-beige bg-white px-3.5 py-2.5 text-sm text-marron focus:border-dorado focus:outline-none focus:ring-2 focus:ring-dorado/40"
                             >
                             <p id="error-nombre" class="hidden text-xs text-red-600 mt-1"></p>
                         </div>
 
                         <div>
-                            <label for="cliente_celular" class="block text-sm font-medium text-slate-700 mb-1">
+                            <label for="cliente_celular" class="block text-sm font-medium text-marron mb-1">
                                 Celular
                             </label>
                             <input
@@ -194,13 +204,13 @@
                                 value="{{ old('cliente_celular') }}"
                                 placeholder="Ej. 3104567890"
                                 required
-                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                                class="w-full rounded-md border border-beige bg-white px-3.5 py-2.5 text-sm text-marron focus:border-dorado focus:outline-none focus:ring-2 focus:ring-dorado/40"
                             >
                             <p id="error-celular" class="hidden text-xs text-red-600 mt-1"></p>
                         </div>
 
                         <div>
-                            <label for="cliente_correo" class="block text-sm font-medium text-slate-700 mb-1">
+                            <label for="cliente_correo" class="block text-sm font-medium text-marron mb-1">
                                 Correo electrónico
                             </label>
                             <input
@@ -210,7 +220,7 @@
                                 value="{{ old('cliente_correo') }}"
                                 placeholder="Ej. camila@correo.com"
                                 required
-                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                                class="w-full rounded-md border border-beige bg-white px-3.5 py-2.5 text-sm text-marron focus:border-dorado focus:outline-none focus:ring-2 focus:ring-dorado/40"
                             >
                             <p id="error-correo" class="hidden text-xs text-red-600 mt-1"></p>
                         </div>
@@ -220,7 +230,7 @@
                         <button
                             type="button"
                             id="btn-ver-resumen"
-                            class="w-full sm:w-auto rounded-xl bg-rose-600 px-6 py-3 text-sm sm:text-base font-semibold text-white shadow-sm hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2 transition"
+                            class="w-full sm:w-auto rounded-md bg-dorado px-6 py-3 text-sm sm:text-base font-semibold text-white shadow-sm hover:bg-marron focus:outline-none focus:ring-2 focus:ring-dorado focus:ring-offset-2 transition cursor-pointer"
                         >
                             Revisar resumen de la cita
                         </button>
@@ -228,38 +238,38 @@
                 </section>
 
                 <!-- PASO 5: Resumen previo antes de confirmar (PBI-11) -->
-                <section id="seccion-resumen" class="hidden bg-white rounded-2xl border-2 border-rose-500 p-4 sm:p-6 shadow-md">
-                    <h2 class="text-lg font-bold text-slate-900 mb-1">
+                <section id="seccion-resumen" class="hidden bg-white rounded-lg border-2 border-dorado p-4 sm:p-6 shadow-md">
+                    <h2 class="text-lg font-bold text-marron mb-1">
                         Resumen previo de tu reserva
                     </h2>
-                    <p class="text-xs sm:text-sm text-slate-600 mb-4">
+                    <p class="text-xs sm:text-sm text-descripcion mb-4">
                         Verifica que todos los datos sean correctos antes de confirmar tu cita.
                     </p>
 
-                    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm bg-rose-50/60 rounded-xl p-4 border border-rose-100">
+                    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm bg-crema rounded-md p-4 border border-beige">
                         <div>
-                            <dt class="text-slate-500">Servicio</dt>
-                            <dd id="res-servicio" class="font-semibold text-slate-900"></dd>
+                            <dt class="text-descripcion">Servicio</dt>
+                            <dd id="res-servicio" class="font-semibold text-marron"></dd>
                         </div>
                         <div>
-                            <dt class="text-slate-500">Precio y duración</dt>
-                            <dd id="res-precio-duracion" class="font-semibold text-rose-700"></dd>
+                            <dt class="text-descripcion">Precio y duración</dt>
+                            <dd id="res-precio-duracion" class="font-semibold text-dorado"></dd>
                         </div>
                         <div>
-                            <dt class="text-slate-500">Manicurista</dt>
-                            <dd id="res-manicurista" class="font-semibold text-slate-900"></dd>
+                            <dt class="text-descripcion">Manicurista</dt>
+                            <dd id="res-manicurista" class="font-semibold text-marron"></dd>
                         </div>
                         <div>
-                            <dt class="text-slate-500">Fecha y horario</dt>
-                            <dd id="res-fecha-hora" class="font-semibold text-slate-900"></dd>
+                            <dt class="text-descripcion">Fecha y horario</dt>
+                            <dd id="res-fecha-hora" class="font-semibold text-marron"></dd>
                         </div>
                         <div>
-                            <dt class="text-slate-500">Cliente</dt>
-                            <dd id="res-nombre" class="font-semibold text-slate-900"></dd>
+                            <dt class="text-descripcion">Cliente</dt>
+                            <dd id="res-nombre" class="font-semibold text-marron"></dd>
                         </div>
                         <div>
-                            <dt class="text-slate-500">Contacto</dt>
-                            <dd id="res-contacto" class="font-semibold text-slate-900"></dd>
+                            <dt class="text-descripcion">Contacto</dt>
+                            <dd id="res-contacto" class="font-semibold text-marron"></dd>
                         </div>
                     </dl>
 
@@ -267,14 +277,14 @@
                         <button
                             type="button"
                             id="btn-corregir"
-                            class="w-full sm:w-auto rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                            class="w-full sm:w-auto rounded-md border border-dorado bg-white px-5 py-2.5 text-sm font-semibold text-marron hover:bg-beige focus:outline-none focus:ring-2 focus:ring-dorado transition cursor-pointer"
                         >
                             ← Volver y corregir datos
                         </button>
                         <button
                             type="submit"
                             id="btn-confirmar"
-                            class="w-full sm:w-auto rounded-xl bg-emerald-600 px-6 py-3 text-sm sm:text-base font-semibold text-white shadow-sm hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition"
+                            class="w-full sm:w-auto rounded-md bg-marron px-6 py-3 text-sm sm:text-base font-semibold text-white shadow-sm hover:bg-dorado focus:outline-none focus:ring-2 focus:ring-dorado focus:ring-offset-2 transition cursor-pointer"
                         >
                             Confirmar reserva
                         </button>
@@ -286,6 +296,9 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('form-reserva');
+            if (!form) return;
+
             const urlDisponibilidad = @json(route('citas.disponibilidad'));
             const fechaMinima = @json($hoy);
 
@@ -301,6 +314,12 @@
             const btnCorregir = document.getElementById('btn-corregir');
 
             let etiquetaBloqueSeleccionado = '';
+            let consulta;
+            const btnConfirmar = document.getElementById('btn-confirmar');
+            const horaAnterior = inputHoraInicio.value;
+
+            const claseBloqueNormal = 'rounded-md border border-beige bg-white text-marron px-3 py-2.5 text-xs sm:text-sm font-medium hover:border-dorado hover:bg-beige/50 focus:outline-none focus:ring-2 focus:ring-dorado transition cursor-pointer';
+            const claseBloqueActivo = 'rounded-md border-2 border-dorado bg-dorado text-white px-3 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-dorado transition cursor-pointer';
 
             function mostrarAlerta(mensaje) {
                 if (!mensaje) {
@@ -314,13 +333,20 @@
 
             function ocultarResumen() {
                 seccionResumen.classList.add('hidden');
+                btnConfirmar.disabled = true;
             }
 
             function obtenerRadioSeleccionado(nodeList) {
                 return Array.from(nodeList).find(r => r.checked) || null;
             }
 
-            async function cargarBloques() {
+            async function cargarBloques(horaPrevia = '') {
+                consulta?.abort();
+                consulta = new AbortController();
+                const { signal } = consulta;
+                inputHoraInicio.value = '';
+                etiquetaBloqueSeleccionado = '';
+                mostrarAlerta('');
                 ocultarResumen();
                 const servicio = obtenerRadioSeleccionado(radiosServicio);
                 const manicurista = obtenerRadioSeleccionado(radiosManicurista);
@@ -332,8 +358,7 @@
                 }
 
                 if (fecha < fechaMinima) {
-                    inputFecha.value = fechaMinima;
-                    mostrarAlerta('No es posible seleccionar fechas anteriores al día actual.');
+                    contenedorBloques.textContent = 'Elige la fecha de hoy o una fecha futura.';
                     return;
                 }
 
@@ -347,37 +372,38 @@
                     });
 
                     const response = await fetch(`${urlDisponibilidad}?${params.toString()}`, {
-                        headers: { 'Accept': 'application/json' }
+                        headers: { 'Accept': 'application/json' },
+                        signal
                     });
 
+                    if (signal.aborted) return;
                     if (!response.ok) {
                         contenedorBloques.innerHTML = 'No se pudieron consultar los horarios para esa fecha.';
                         return;
                     }
 
                     const data = await response.json();
+                    if (signal.aborted) return;
                     const bloques = data.bloques || [];
-                    const horaPrevia = inputHoraInicio.value;
 
                     if (bloques.length === 0) {
                         inputHoraInicio.value = '';
                         etiquetaBloqueSeleccionado = '';
-                        contenedorBloques.innerHTML = '<span class="text-slate-600 font-medium">No hay bloques libres para esta manicurista en la fecha elegida. Prueba otro día u otra profesional.</span>';
+                        contenedorBloques.innerHTML = '<span class="text-marron font-medium">No hay bloques libres para esta manicurista en la fecha elegida. Prueba otro día u otra profesional.</span>';
                         return;
                     }
 
-                    // PBI-15 CA-3: Si había una hora elegida y dejó de estar disponible, avisar y limpiar
                     const sigueDisponible = bloques.some(b => b.hora_inicio === horaPrevia);
                     if (horaPrevia && !sigueDisponible) {
                         inputHoraInicio.value = '';
                         etiquetaBloqueSeleccionado = '';
                         mostrarAlerta('El bloque horario que habías seleccionado dejó de estar disponible. Por favor elige otro.');
-                    } else {
-                        mostrarAlerta('');
+                    } else if (sigueDisponible) {
+                        inputHoraInicio.value = horaPrevia;
                     }
 
                     const grid = document.createElement('div');
-                    grid.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5';
+                    grid.className = 'grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5';
 
                     bloques.forEach(bloque => {
                         const btn = document.createElement('button');
@@ -390,9 +416,8 @@
                             etiquetaBloqueSeleccionado = bloque.etiqueta;
                         }
 
-                        btn.className = activo
-                            ? 'rounded-xl border-2 border-rose-600 bg-rose-600 text-white px-3 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-rose-500'
-                            : 'rounded-xl border border-slate-300 bg-white text-slate-800 px-3 py-2.5 text-xs sm:text-sm font-medium hover:border-rose-500 hover:bg-rose-50 focus:outline-none focus:ring-2 focus:ring-rose-500';
+                        btn.className = activo ? claseBloqueActivo : claseBloqueNormal;
+                        btn.setAttribute('aria-pressed', activo);
 
                         btn.addEventListener('click', () => {
                             inputHoraInicio.value = bloque.hora_inicio;
@@ -401,9 +426,11 @@
                             mostrarAlerta('');
 
                             grid.querySelectorAll('button').forEach(b => {
-                                b.className = 'rounded-xl border border-slate-300 bg-white text-slate-800 px-3 py-2.5 text-xs sm:text-sm font-medium hover:border-rose-500 hover:bg-rose-50 focus:outline-none focus:ring-2 focus:ring-rose-500';
+                                b.className = claseBloqueNormal;
+                                b.setAttribute('aria-pressed', 'false');
                             });
-                            btn.className = 'rounded-xl border-2 border-rose-600 bg-rose-600 text-white px-3 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-rose-500';
+                            btn.className = claseBloqueActivo;
+                            btn.setAttribute('aria-pressed', 'true');
                         });
 
                         grid.appendChild(btn);
@@ -412,17 +439,24 @@
                     contenedorBloques.innerHTML = '';
                     contenedorBloques.appendChild(grid);
                 } catch (error) {
+                    if (signal.aborted) return;
                     contenedorBloques.innerHTML = 'Ocurrió un error al cargar la disponibilidad. Intenta nuevamente.';
                 }
             }
 
-            radiosServicio.forEach(r => r.addEventListener('change', cargarBloques));
-            radiosManicurista.forEach(r => r.addEventListener('change', cargarBloques));
-            if (inputFecha) {
-                inputFecha.addEventListener('change', cargarBloques);
-            }
+            [...radiosServicio, ...radiosManicurista, inputFecha].forEach(campo => {
+                campo.addEventListener('change', () => cargarBloques());
+            });
+            document.getElementById('seccion-contacto').addEventListener('input', ocultarResumen);
+            form.addEventListener('submit', event => {
+                if (seccionResumen.classList.contains('hidden') || btnConfirmar.disabled) {
+                    event.preventDefault();
+                    return;
+                }
+                btnConfirmar.disabled = true;
+                btnConfirmar.textContent = 'Confirmando…';
+            });
 
-            // Validar campos y mostrar resumen previo (PBI-09, PBI-10, PBI-11)
             if (btnVerResumen) {
                 btnVerResumen.addEventListener('click', () => {
                     const servicio = obtenerRadioSeleccionado(radiosServicio);
@@ -488,6 +522,7 @@
                     document.getElementById('res-contacto').textContent = `${celular} • ${correo}`;
 
                     seccionResumen.classList.remove('hidden');
+                    btnConfirmar.disabled = false;
                     seccionResumen.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 });
             }
@@ -499,8 +534,7 @@
                 });
             }
 
-            // Cargar bloques al abrir si ya hay selección previa (ej. preselección desde catálogo o old())
-            cargarBloques();
+            cargarBloques(horaAnterior);
         });
     </script>
 </body>

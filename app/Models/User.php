@@ -17,6 +17,11 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public function esAdministrador(): bool
+    {
+        return filled($this->email) && strcasecmp($this->email, (string) config('auth.admin_email')) === 0;
+    }
+
     /**
      * Get the attributes that should be cast.
      *

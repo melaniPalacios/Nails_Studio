@@ -6,6 +6,7 @@ use App\Models\Cita;
 use App\Models\Manicurista;
 use App\Models\Servicio;
 use App\Services\AgendaService;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -109,6 +110,7 @@ class CitaController extends Controller
             ->get();
 
         $manicuristas = Manicurista::where('activa', true)
+            ->with('jornadas:manicurista_id,dia_semana')
             ->orderBy('nombre')
             ->get();
 
@@ -143,5 +145,67 @@ class CitaController extends Controller
             ->firstOrFail();
 
         return view('citas.comprobante', compact('cita'));
+    }
+
+    /**
+     * Muestra la agenda privada de citas agrupada por manicurista, con filtros por empleada, fecha y estado (PBI-13).
+     */
+    public function agenda(Request $request)
+    {
+        $manicuristas = Manicurista::orderBy('nombre')->get();
+
+        $filtroManicurista = $request->filled('manicurista_id')
+            ? (int) $request->query('manicurista_id')
+            : null;
+
+        $filtroFecha = null;
+        if ($request->filled('fecha')) {
+            try {
+                $filtroFecha = Carbon::createFromFormat('Y-m-d', (string) $request->query('fecha'))->toDateString();
+            } catch (\Throwable) {
+                $filtroFecha = null;
+            }
+        }
+
+        $estadoParam = (string) $request->query('estado', 'activa');
+        $filtroEstado = in_array($estadoParam, ['activa', 'cancelada', 'todas'], true)
+            ? $estadoParam
+            : 'activa';
+
+        $citas = Cita::with(['servicio', 'manicurista'])
+            ->when($filtroManicurista, fn ($query) => $query->where('manicurista_id', $filtroManicurista))
+            ->when($filtroFecha, fn ($query) => $query->whereDate('fecha', $filtroFecha))
+            ->when($filtroEstado !== 'todas', fn ($query) => $query->where('estado', $filtroEstado))
+            ->orderBy('fecha')
+            ->orderBy('hora_inicio')
+            ->get();
+
+        $citasPorManicurista = $citas->groupBy('manicurista_id');
+
+        return view('agenda.index', compact(
+            'manicuristas',
+            'citas',
+            'citasPorManicurista',
+            'filtroManicurista',
+            'filtroFecha',
+            'filtroEstado'
+        ));
+    }
+
+    /**
+     * Cancela una cita desde la página privada de empleadas y libera el bloque horario (PBI-14).
+     */
+    public function cancelar(Request $request, Cita $cita)
+    {
+        $this->agendaService->cancelarCita($cita->id);
+
+        $filtros = array_filter(
+            $request->only(['manicurista_id', 'fecha', 'estado']),
+            fn ($valor) => $valor !== null && $valor !== ''
+        );
+
+        return redirect()
+            ->route('agenda.index', $filtros)
+            ->with('success', 'Cita cancelada correctamente. El bloque horario volvió a estar disponible.');
     }
 }

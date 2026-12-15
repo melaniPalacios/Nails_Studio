@@ -84,7 +84,7 @@
 
                 <div class="integrante">
                     <div class="avatar">
-                        {{ strtoupper(substr($manicurista->nombre, 0, 1)) }}
+                        {{ mb_strtoupper(mb_substr($manicurista->nombre, 0, 1)) }}
                     </div>
 
                     <div class="datos-integrante">

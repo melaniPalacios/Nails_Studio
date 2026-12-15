@@ -41,6 +41,42 @@ class AgendaConcurrenciaTest extends TestCase
         ]);
     }
 
+    public function test_reserva_desde_catalogo_hasta_comprobante_y_actualizacion_de_horarios(): void
+    {
+        $this->withoutVite();
+        $fecha = now()->next(Carbon::WEDNESDAY)->toDateString();
+        JornadaLaboral::create([
+            'manicurista_id' => $this->manicurista->id,
+            'dia_semana' => 3,
+            'hora_inicio' => '09:00:00',
+            'hora_fin' => '10:00:00',
+        ]);
+
+        $this->get(route('citas.create', ['servicio_id' => $this->servicio->id]))
+            ->assertOk()
+            ->assertSee('css/paleta.css')
+            ->assertSee('Miércoles')
+            ->assertSee('checked', false)
+            ->assertSee('Confirmar reserva');
+
+        $consulta = [
+            'servicio_id' => $this->servicio->id,
+            'manicurista_id' => $this->manicurista->id,
+            'fecha' => $fecha,
+        ];
+        $url = route('citas.disponibilidad', $consulta);
+        $this->getJson($url)->assertOk()->assertJsonPath('bloques.0.hora_inicio', '09:00');
+
+        $this->followingRedirects()->post(route('citas.store'), $consulta + [
+            'hora_inicio' => '09:00',
+            'cliente_nombre' => 'Laura Pérez',
+            'cliente_celular' => '3001234567',
+            'cliente_correo' => 'laura@example.test',
+        ])->assertOk()->assertSee('Comprobante de Cita')->assertSee('Camila Torres');
+
+        $this->getJson($url)->assertOk()->assertJsonCount(0, 'bloques');
+    }
+
     public function test_excluye_bloques_que_exceden_el_cierre_de_jornada(): void
     {
         $manana = now()->addDay();
